@@ -1,0 +1,8 @@
+python D:\tools\autopush.py D:\projects\my-app
+python D:\tools\autopush.py D:\projects\my-app --private
+python D:\tools\autopush.py D:\projects\my-app --readme --desc "Netflix recommender" --topics "machine-learning,python,recommender-system"
+===>python autopush.py "C:\Users\User\Desktop\ML_Project-I\CSV_Docter" --auto ==>  ye command terminal ke liye
+===>python "C:\Users\User\Desktop\ML_Project-I\tools\autopush.py" "C:\Users\User\Desktop\ML_Project-I\CSV_Docter" --auto ==>  ye CMD ke liye
+===> git remote remove origin
+
+python "C:\Users\User\Desktop\ML_Project-I\Github_Automate\autopush_ui.pyw"
