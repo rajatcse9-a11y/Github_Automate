@@ -9,6 +9,8 @@ import urllib.request
 import urllib.error
 from datetime import datetime
 
+from scaffold import ensure_gitignore, ensure_requirements, drop_big_files
+
 
 # =========================================================
 # CONFIGURATION
@@ -667,10 +669,23 @@ def push(
         )
 
     # Add files
-    sh(
-        ["git", "add", "."],
-        folder
-    )
+    # sh(
+    #     ["git", "add", "."],
+    #     folder
+    # )
+
+        # .gitignore + requirements.txt (project ke hisaab se)
+    had_commits = sh(["git", "rev-parse", "HEAD"], folder,
+                     check=False).returncode == 0
+    if ensure_gitignore(folder) and had_commits:
+        # purane commit mein jo files track ho gayi thi unhe hatao
+        sh(["git", "rm", "-r", "--cached", "-q", "."], folder)
+    if readme:
+        ensure_requirements(folder)
+
+    # Add files
+    sh(["git", "add", "."], folder)
+    drop_big_files(folder, sh)
 
     # README generation
     readme_path = os.path.join(
